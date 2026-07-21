@@ -14,6 +14,7 @@ import HashtagView from '@/components/HashtagView';
 import VoiceOverView from '@/components/VoiceOverView';
 import ImagePromptView from '@/components/ImagePromptView';
 import VideoPromptView from '@/components/VideoPromptView';
+import ExportModal from '@/components/ExportModal';
 
 type TabId = 'thread' | 'reelScript' | 'storyboard' | 'caption' | 'hashtag' | 'voiceOver' | 'imagePrompt' | 'videoPrompt';
 
@@ -22,6 +23,7 @@ export default function GeneratePage() {
   const [activeTab, setActiveTab] = useState<TabId>('thread');
   const [isGenerating, setIsGenerating] = useState(false);
   const [destination, setDestination] = useState('');
+  const [showExportModal, setShowExportModal] = useState(false);
 
   const handleGenerate = async (data: any) => {
     setGeneratedData(data);
@@ -99,7 +101,10 @@ export default function GeneratePage() {
                 <Share2 className="w-4 h-4" />
                 Share
               </button>
-              <button className="flex items-center gap-2 px-4 py-2 bg-[#FF6B35] text-white rounded-lg hover:bg-[#e85d2f] transition-colors">
+              <button
+                onClick={() => setShowExportModal(true)}
+                className="flex items-center gap-2 px-4 py-2 bg-[#FF6B35] text-white rounded-lg hover:bg-[#e85d2f] transition-colors"
+              >
                 <Download className="w-4 h-4" />
                 Export All
               </button>
@@ -117,6 +122,13 @@ export default function GeneratePage() {
           </div>
         </div>
       </main>
+
+      <ExportModal
+        isOpen={showExportModal}
+        onClose={() => setShowExportModal(false)}
+        destination={destination}
+        data={generatedData}
+      />
     </div>
   );
 }
