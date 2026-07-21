@@ -68,6 +68,8 @@ function generateMockContent(destination: string): GenerateResponse {
   const now = new Date().toISOString();
 
   return {
+    generatedAt: now,
+    destination,
     thread: {
       tweets: [
         `🧵 Hidden gem alert: ${destination} is calling your name! This place has secrets most travelers never discover...`,
